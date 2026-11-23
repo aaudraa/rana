@@ -1,0 +1,13 @@
+import { makeFlock, storyCamera } from '../../src/flock.js';
+import { fieldState, fieldCamera } from '../../src/field.js';
+import { makeView } from '../../src/scene.js';
+import { project } from '../../src/v3.js';
+const R = { cols: 111, rows: 120, CW: 7, CH: 14, W: 777, H: 1680 };
+const view = makeView(R), flock = makeFlock(3);
+const S = fieldState(view, flock);
+const vv = { w: view.sub.w, h: view.sub.h, px: view.px };
+const pick = +process.argv[2];
+const L = S.plan.map((L, i) => [L, i]).sort((a, b) => Math.abs(a[0].td - pick) - Math.abs(b[0].td - pick))[0];
+const o = [0, 0, 0];
+project(fieldCamera(vv, L[0].td), L[0].spot, o);
+console.log(L[1], L[0].td.toFixed(2), Math.round(o[0] / view.SX * 7), Math.round(o[1] / view.SY * 14));

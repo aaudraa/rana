@@ -1,0 +1,8 @@
+<!doctype html><html><body style="margin:0;background:#000">
+<script>
+const q = new URLSearchParams(location.search);
+const f = document.createElement('iframe');
+f.width = q.get('w'); f.height = q.get('h'); f.style.border = '0'; f.style.display = 'block';
+f.src = '../../index.html?t=' + q.get('t');
+document.body.appendChild(f);
+</script></body></html>
